@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# Install Flutter
+# Use the Flutter stable release from this store version’s original web build.
 echo "Installing Flutter..."
-git clone https://github.com/flutter/flutter.git -b stable --depth 1
+git clone https://github.com/flutter/flutter.git -b 3.41.9 --depth 1 || exit 1
 export PATH="$PATH:$(pwd)/flutter/bin"
 
 # Verify installation
