@@ -35,7 +35,12 @@ if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
 else
     echo "⚠️ Building without environment variables..."
     flutter build web --release
-fi
+fi || exit 1
+
+# Publish Android App Links directly and as a static fallback for the Vercel rewrite.
+mkdir -p build/web/.well-known || exit 1
+cp -f web/.well-known/assetlinks.json build/web/.well-known/assetlinks.json || exit 1
+cp -f web/.well-known/assetlinks.json build/web/android-assetlinks.json || exit 1
 
 # Ensure PWA/static files are present in the build output (Vercel serves build/web)
 cp -f web/manifest.json build/web/manifest.json
